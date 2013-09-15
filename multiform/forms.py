@@ -139,7 +139,7 @@ class MultiForm(BaseForm):
         """
         Combine an attribute (or method) of each wrapped form into an
         OrderedDict.
-        To remove empty vales from the dict, pass ``filer=False``.
+        To remove empty vales from the dict, pass ``filter=False``.
         To call a method, pass ``call=True`` (passing ``call_args`` and
         ``call_kwargs`` if needed).
         """
@@ -147,8 +147,8 @@ class MultiForm(BaseForm):
             call_kwargs = {}
         d = OrderedDict()
         for name, form in self.forms.items():
-            v = getattr(form, attr)
-            if call:
+            v = getattr(form, attr, None)
+            if hasattr(v, '__call__') and call:
                 v = v(*call_args, **call_kwargs)
             if not filter or v:
                 d[name] = v
