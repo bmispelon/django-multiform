@@ -149,7 +149,7 @@ class MultiForm(BaseForm):
         """
         Combine an attribute (or method) of each wrapped form into an
         OrderedDict.
-        To remove empty vales from the dict, pass ``filer=False``.
+        To remove empty values from the dict, pass ``filer=False``.
         To call a method, pass ``call=True`` (passing ``call_args`` and
         ``call_kwargs`` if needed).
         """
