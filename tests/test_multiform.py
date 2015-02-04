@@ -110,7 +110,7 @@ class TestMultiForm(test.TestCase):
     def test_nonfield_errors(self):
         form = MultiFormWithNonFieldError({})
         self.assertFalse(form.is_valid())
-        self.assertEqual(form.non_field_errors(), {'error': ['error']})
+        self.assertEqual(form.non_field_errors(), ["('error', ['error'])"])
 
     def test_is_valid(self):
         form = SampleMultiForm()
